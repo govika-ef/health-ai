@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  /* Premium Healthcare Color Palette */
+  --primary: oklch(0.56 0.2 220);
+  --primary-foreground: oklch(1 0 0);
+  
+  --secondary: oklch(0.56 0.2 260);
+  --secondary-foreground: oklch(1 0 0);
+  
+  --accent: oklch(0.6 0.25 10);
+  --accent-foreground: oklch(1 0 0);
+  
+  --muted: oklch(0.85 0.01 0);
+  --muted-foreground: oklch(0.4 0.01 0);
+  
+  --destructive: oklch(0.6 0.25 0);
+  --destructive-foreground: oklch(1 0 0);
+  
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.1 0.01 240);
+  
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.1 0.01 240);
+  
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.1 0.01 240);
+  
+  --border: oklch(0.9 0.005 0);
+  --input: oklch(0.95 0.002 0);
+  --ring: oklch(0.56 0.2 220);
+  
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: oklch(0.6 0.2 220);
+  --primary-foreground: oklch(0.08 0.01 240);
+  
+  --secondary: oklch(0.6 0.2 260);
+  --secondary-foreground: oklch(0.08 0.01 240);
+  
+  --accent: oklch(0.65 0.25 10);
+  --accent-foreground: oklch(0.08 0.01 240);
+  
+  --muted: oklch(0.25 0.01 0);
+  --muted-foreground: oklch(0.65 0.01 0);
+  
+  --destructive: oklch(0.65 0.25 0);
+  --destructive-foreground: oklch(1 0 0);
+  
+  --background: oklch(0.08 0.01 240);
+  --foreground: oklch(0.98 0.01 0);
+  
+  --card: oklch(0.12 0.01 240);
+  --card-foreground: oklch(0.98 0.01 0);
+  
+  --popover: oklch(0.12 0.01 240);
+  --popover-foreground: oklch(0.98 0.01 0);
+  
+  --border: oklch(0.2 0.01 240);
+  --input: oklch(0.15 0.01 240);
+  --ring: oklch(0.6 0.2 220);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+
+  /* Premium Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl;
+  }
+
+  h5 {
+    @apply text-lg md:text-xl;
+  }
+
+  h6 {
+    @apply text-base md:text-lg;
+  }
+
+  p {
+    @apply text-base leading-relaxed;
+  }
+
+  .text-sm {
+    @apply text-sm leading-relaxed;
+  }
+
+  .text-xs {
+    @apply text-xs leading-relaxed;
+  }
+
+  /* Premium button base styles */
+  button {
+    @apply transition-all duration-200 ease-out;
+  }
+
+  button:active {
+    @apply transform scale-[0.97];
+  }
+
+  /* Focus ring for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Selection styling */
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  /* Placeholder styling */
+  ::placeholder {
+    @apply text-muted-foreground;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}
+
+@layer components {
+  /* Utility classes */
+  .container {
+    @apply w-full max-w-7xl mx-auto px-4 md:px-6 lg:px-8;
+  }
+
+  .flex {
+    @apply flex min-w-0 min-h-0;
+  }
+
+  /* Premium card with subtle shadow */
+  .card-premium {
+    @apply bg-card rounded-lg border border-border shadow-md transition-all duration-300 hover:shadow-lg;
+  }
+
+  /* Medical alert box */
+  .medical-alert {
+    @apply bg-yellow-50 dark:bg-yellow-950 border-l-4 border-yellow-500 rounded-r-lg p-4;
+  }
+
+  .medical-alert-title {
+    @apply font-semibold text-yellow-700 dark:text-yellow-400 flex items-center gap-2;
+  }
+
+  .medical-alert-content {
+    @apply text-sm text-yellow-800 dark:text-yellow-200;
+  }
+
+  /* Smooth fade-in animation */
+  .fade-in {
+    @apply animate-in fade-in duration-300;
+  }
+
+  /* Smooth slide-in animation */
+  .slide-in {
+    @apply animate-in slide-in-from-bottom-4 duration-300;
+  }
+
+  /* Loading skeleton */
+  .skeleton {
+    @apply bg-muted rounded animate-pulse;
+  }
+
+  /* Elegant input focus state */
+  .input-focus {
+    @apply focus:ring-2 focus:ring-primary focus:ring-offset-0 focus:border-primary;
+  }
+
+  /* Premium gradient background */
+  .gradient-premium {
+    @apply bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5;
+  }
+
+  /* Section divider */
+  .section-divider {
+    @apply h-px bg-gradient-to-r from-transparent via-border to-transparent;
+  }
+
+  /* Subtle hover effect */
+  .hover-lift {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+}
+
+@layer utilities {
+  /* Text truncation utilities */
+  .line-clamp-1 {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+
+  .line-clamp-2 {
+    @apply line-clamp-2;
+  }
+
+  .line-clamp-3 {
+    @apply line-clamp-3;
+  }
+
+  /* Flex utilities */
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+
+  .flex-col-center {
+    @apply flex flex-col items-center justify-center;
+  }
+
+  /* Grid utilities */
+  .grid-auto {
+    @apply grid auto-cols-max;
+  }
+
+  /* Spacing utilities */
+  .gap-gutter {
+    @apply gap-4 md:gap-6;
+  }
+
+  /* Responsive padding */
+  .px-gutter {
+    @apply px-4 md:px-6 lg:px-8;
+  }
+
+  .py-gutter {
+    @apply py-6 md:py-8 lg:py-12;
+  }
+
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .truncate-lines {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: var(--lines, 3);
+    -webkit-box-orient: vertical;
+  }
+}
